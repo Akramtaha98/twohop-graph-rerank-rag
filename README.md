@@ -153,7 +153,7 @@ Every table and number in the paper is generated from the stored per-question fi
 - Hyper-parameters were chosen on HotpotQA **train** only (`results/tuned*.json`). On train, (m=2, γ=0.2) and (m=3, γ=0.3) **tie at 85.8%**; the setting frozen before evaluation (m=3, γ=0.3) was kept and the tie is recorded in `tuned2.json`.
 - Samples A (seed 0) and B (seed 1) are 1,000 HotpotQA questions each; B was reused after the gate and cross-encoder were added (see the paper's evaluation protocol). Sample C (seed 2) was evaluated once after freezing all methods.
 - The SPRIG-like and LinearRAG-like systems are **simplified, untuned re-implementations**, not the authors' code. Official LinearRAG, HippoRAG 2 and MDR were not compared in the paper.
-- Graph-restricted expansion with the title bonus set to zero has not been run on the evaluation sets (see `code/run_tb0_ablation.sh`).
+- Graph-restricted expansion with the title bonus set to zero (`abl2_no_title`) was run on HotpotQA samples A and B only (All@5 73.5 and 73.4 vs 78.6 and 80.3 for the full method). It is not reported for 2Wiki, MuSiQue or sample C (see `code/run_tb0_ablation.sh`).
 - MultiHop-RAG (news): the method is worse than dense retrieval and BM25 is the strongest system.
 - We do **not** claim reduced hallucination; unsupported answers fall only slightly.
 - Pools are built from HotpotQA/2Wiki/MuSiQue paragraphs, not a Wikipedia-scale index. Latency comes from one device and stack and is indicative.
