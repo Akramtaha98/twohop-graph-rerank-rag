@@ -2,15 +2,14 @@
 
 # Two-Hop Graph Re-Ranking for Multi-Hop RAG
 
-**A lightweight passage–entity graph that helps a dense retriever find the second supporting passage. No LLM calls at indexing time.**
+**A passage–entity graph that helps a dense retriever find the second supporting passage. No LLM calls at indexing time; query latency is reported separately.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23448996.svg)](https://doi.org/10.5281/zenodo.23448996)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![GPU](https://img.shields.io/badge/run%20on-NVIDIA%20H200-76b900)
-![Status](https://img.shields.io/badge/paper-AI%20Open%20(KeAi)%20submission-orange)
 
-*Code, per-question results and paper source for* **"Graph-Augmented Retrieval for Multi-Hop Question Answering: Lightweight Entity-Graph Two-Hop Re-Ranking"**
+*Code, per-question results and paper source for* **"LLM-Free Entity-Graph Re-Ranking for Multi-Hop Retrieval: What Drives the Gain and Where It Fails"**
 
 </div>
 
@@ -72,7 +71,7 @@ We report these because they are negative or limiting. Sample C (1,000 untouched
 | 500,002 passages | real | 47.4 | 46.5 | 50.3 | **57.4** |
 | 500,002 passages | **blind** | 45.2 | 45.2 | 37.5 | 37.5 |
 
-- **Scale (500,002 passages = all dev paragraphs + paragraphs of 87,708 train questions).** Only the **gated** method keeps a significant gain over dense (+10.0 All@5, 95% CI +7.2 to +12.8). TitleLink alone (-0.9) and ungated two-hop (+2.9) lose it.
+- **Scale (500,002 passages = all dev paragraphs + paragraphs of 87,708 train questions).** Only the two **gated** variants keep a significant gain over dense: gated two-hop +10.0 All@5 (95% CI +7.2 to +12.8) and gated TitleLink +5.2 (+2.2 to +8.2; 52.6%, significantly below gated two-hop, -4.8, -7.4 to -2.2). TitleLink alone (-0.9) and ungated two-hop (+2.9) lose it.
 - **Blind titles (every title replaced by `doc_<i>`).** The gain disappears, and at 500k the re-ranker is *worse* than dense. **Use the method only on corpora whose passages carry an informative entity title.**
 - Cost at 500k on one H200: graph build ~34 s, encoding ~200 s, ~4.7 GB RAM, 295 ms/question for the gated method (dense: 12 ms).
 
@@ -153,7 +152,9 @@ Every table and number in the paper is generated from the stored per-question fi
 
 - Hyper-parameters were chosen on HotpotQA **train** only (`results/tuned*.json`). On train, (m=2, γ=0.2) and (m=3, γ=0.3) **tie at 85.8%**; the setting frozen before evaluation (m=3, γ=0.3) was kept and the tie is recorded in `tuned2.json`.
 - Samples A (seed 0) and B (seed 1) are 1,000 HotpotQA questions each; B was reused after the gate and cross-encoder were added (see the paper's evaluation protocol). Sample C (seed 2) was evaluated once after freezing all methods.
-- The SPRIG-like and LinearRAG-like systems are **simplified, untuned re-implementations**, not the authors' code.
+- The SPRIG-like and LinearRAG-like systems are **simplified, untuned re-implementations**, not the authors' code. Official LinearRAG, HippoRAG 2 and MDR were not compared in the paper.
+- Graph-restricted expansion with the title bonus set to zero has not been run on the evaluation sets (see `code/run_tb0_ablation.sh`).
+- MultiHop-RAG (news): the method is worse than dense retrieval and BM25 is the strongest system.
 - We do **not** claim reduced hallucination; unsupported answers fall only slightly.
 - Pools are built from HotpotQA/2Wiki/MuSiQue paragraphs, not a Wikipedia-scale index. Latency comes from one device and stack and is indicative.
 
@@ -163,9 +164,9 @@ Please cite the archived release (the latest version is listed on the [Zenodo re
 
 ```bibtex
 @misc{zeyad2026twohop,
-  title        = {Graph-Augmented Retrieval for Multi-Hop Question Answering:
-                  Lightweight Entity-Graph Two-Hop Re-Ranking},
-  author       = {Zeyad, Akram Taha and Jasim, Fanan Hikmat},
+  title        = {{LLM}-Free Entity-Graph Re-Ranking for Multi-Hop Retrieval:
+                  What Drives the Gain and Where It Fails},
+  author       = {Zeyad, Akram Taha},
   year         = {2026},
   howpublished = {\url{https://github.com/Akramtaha98/twohop-graph-rerank-rag}},
   doi          = {10.5281/zenodo.23448996}
