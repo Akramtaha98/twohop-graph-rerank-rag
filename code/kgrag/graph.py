@@ -31,6 +31,7 @@ class EntityGraph:
                 cols.append(vocab[e])
         self.vocab = vocab
         self.m = len(vocab)
+        self.inv = {j: e for e, j in vocab.items()}  # built once; rebuilding it per query dominated latency on large pools
         self.df = np.zeros(self.m)
         for e, j in vocab.items():
             self.df[j] = df[e]
@@ -85,7 +86,6 @@ class EntityGraph:
         """Entities shared between pairs of retrieved passages (used for evidence chains)."""
         out = {}
         sets = {p: set(self.A.getrow(p).indices) for p in pids}
-        inv = {j: e for e, j in self.vocab.items()}
         for p in pids:
             shared = defaultdict(float)
             for q in pids:
@@ -94,5 +94,5 @@ class EntityGraph:
                 for j in sets[p] & sets[q]:
                     if self.A[p, j] > 0:
                         shared[j] += self.A[p, j]
-            out[p] = [inv[j] for j, _ in sorted(shared.items(), key=lambda x: -x[1])[:top]]
+            out[p] = [self.inv[j] for j, _ in sorted(shared.items(), key=lambda x: -x[1])[:top]]
         return out

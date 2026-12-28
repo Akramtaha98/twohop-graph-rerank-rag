@@ -70,12 +70,11 @@ def components(h, q):
         bridge = [j for j in cols if j not in qset]
         if not bridge:
             continue
-        bset = set(bridge)
         cand = np.unique(np.concatenate([g.Ac.indices[g.Ac.indptr[j] : g.Ac.indptr[j + 1]] for j in bridge]))
         cand = cand[cand != p]
         sc = h.dense.scores(h._expand(q, p))
         s2full = _norm(sc)
-        tl = np.array([h.title_col[c] in bset for c in cand], dtype=float) if len(cand) else np.zeros(0)
+        tl = np.isin(h.title_col[cand], bridge).astype(float) if len(cand) else np.zeros(0)
         per.append((int(p), float(wp), cand, tl, s2full))
     return d, dn, qset, per
 

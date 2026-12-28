@@ -180,7 +180,6 @@ class Hybrid2:
         self.passages = passages
         self.g = EntityGraph(passages, self.ner, self.idf, self.max_df_frac)
         self.title_col = np.array([self.g.vocab.get(ekey(p["title"]), -1) for p in passages])
-        self.inv = {j: e for e, j in self.g.vocab.items()}
         return self
 
     def _expand(self, q, pid):
@@ -214,12 +213,11 @@ class Hybrid2:
             bridge = [j for j in cols if j not in qset]
             if not bridge:
                 continue
-            bset = set(bridge)
             cand = np.unique(np.concatenate([g.Ac.indices[g.Ac.indptr[j] : g.Ac.indptr[j + 1]] for j in bridge]))
             cand = cand[cand != p]
             if len(cand) == 0 and self.mode != "expand_all":
                 continue
-            tl = np.array([self.title_col[c] in bset for c in cand], dtype=float)
+            tl = np.isin(self.title_col[cand], bridge).astype(float)
             if self.mode == "title_only":
                 boost[cand] = np.maximum(boost[cand], wp * self.tb * tl)
                 continue
