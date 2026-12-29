@@ -1,0 +1,60 @@
+{
+ "n_passages": 9760,
+ "gate_share": 0.229,
+ "real_dense": {
+  "all_support": 70.2,
+  "recall": 84.3
+ },
+ "real_linkson_twohop": {
+  "all_support": 78.6,
+  "recall": 88.15
+ },
+ "real_linkson_twohop_gate": {
+  "all_support": 79.6,
+  "recall": 88.65
+ },
+ "real_linkson_titlelink": {
+  "all_support": 82.3,
+  "recall": 90.3
+ },
+ "real_linkson_titlelink_gate": {
+  "all_support": 81.5,
+  "recall": 89.9
+ },
+ "real_linksoff_twohop": {
+  "all_support": 71.8,
+  "recall": 84.65
+ },
+ "real_linksoff_twohop_gate": {
+  "all_support": 73.0,
+  "recall": 85.25
+ },
+ "blind_dense": {
+  "all_support": 67.6,
+  "recall": 83.0
+ },
+ "blind_linkson_twohop": {
+  "all_support": 76.9,
+  "recall": 87.4
+ },
+ "blind_linkson_twohop_gate": {
+  "all_support": 77.7,
+  "recall": 87.8
+ },
+ "blind_linkson_titlelink": {
+  "all_support": 80.6,
+  "recall": 89.5
+ },
+ "blind_linkson_titlelink_gate": {
+  "all_support": 79.9,
+  "recall": 89.15
+ },
+ "blind_linksoff_twohop": {
+  "all_support": 70.1,
+  "recall": 83.85
+ },
+ "blind_linksoff_twohop_gate": {
+  "all_support": 71.2,
+  "recall": 84.45
+ }
+}

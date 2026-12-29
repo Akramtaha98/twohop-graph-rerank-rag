@@ -1,0 +1,53 @@
+{
+  "config": {
+    "dataset": "musique",
+    "path": null,
+    "n": 1000,
+    "seed": 0,
+    "k": 5,
+    "dense": "bge",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "ner": "both",
+    "generator": "none",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter": null,
+    "load_4bit": false,
+    "systems": [
+      "dense",
+      "two_hop_tb0:hybrid2:ner=both,m=3,gamma=0.2,tb=0.0",
+      "two_hop_tb0_gate:hybrid2:ner=both,m=3,gamma=0.2,tb=0.0,gate=titles"
+    ],
+    "gen_systems": null,
+    "append": false,
+    "tuned": null,
+    "tuned2": null,
+    "out": "../results_r1/tb0_matched/musique"
+  },
+  "systems_run": [
+    "dense",
+    "two_hop_tb0:hybrid2:ner=both,m=3,gamma=0.2,tb=0.0",
+    "two_hop_tb0_gate:hybrid2:ner=both,m=3,gamma=0.2,tb=0.0,gate=titles"
+  ],
+  "n_questions": 1000,
+  "n_passages": 11525,
+  "systems": {
+    "dense": {
+      "recall": 0.4979166666666666,
+      "all_support": 0.153,
+      "gated": 0.0,
+      "seconds": 85.0
+    },
+    "two_hop_tb0": {
+      "recall": 0.5031666666666667,
+      "all_support": 0.195,
+      "gated": 0.0,
+      "seconds": 344.1
+    },
+    "two_hop_tb0_gate": {
+      "recall": 0.5055833333333333,
+      "all_support": 0.195,
+      "gated": 0.116,
+      "seconds": 310.1
+    }
+  }
+}

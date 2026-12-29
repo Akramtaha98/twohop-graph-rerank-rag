@@ -1,0 +1,13 @@
+{
+ "n_passages": 9807,
+ "chosen": {
+  "alpha": 0.3,
+  "seeds_k": 3,
+  "rrf": 10,
+  "w": 0.3
+ },
+ "sprig_tuned": {
+  "all_support": 80.1,
+  "recall": 88.6
+ }
+}

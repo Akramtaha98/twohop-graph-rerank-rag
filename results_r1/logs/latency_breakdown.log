@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+pool: 500002 passages (66635 from dev, 87708 train questions added); 1000 evaluation questions
+  spaCy 50000/500002 (107s)
+  spaCy 100000/500002 (190s)
+  spaCy 150000/500002 (267s)
+  spaCy 200000/500002 (343s)
+  spaCy 250000/500002 (416s)
+  spaCy 300000/500002 (489s)
+  spaCy 350000/500002 (560s)
+  spaCy 400000/500002 (631s)
+  spaCy 450000/500002 (700s)
+  spaCy 500000/500002 (767s)
+spaCy done: 500002 passages in 767s
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6368.19it/s]
+500002 two_hop {'components_ms': {'encode': 273.314, 'dense_scoring': 33.013, 'normalisation': 1.006, 'entity_lookup': 0.147, 'first_hop_selection': 7.243, 'candidate_construction': 22.802, 'boost_update': 1.869, 'final_ranking': 9.163}, 'total_ms': 348.56, 'gate_share': 0.0, 'ranking_mismatches_vs_search': 0}
+500002 two_hop_gate {'components_ms': {'encode': 220.283, 'dense_scoring': 27.124, 'normalisation': 0.817, 'entity_lookup': 0.131, 'gate_check': 7.169, 'final_ranking': 8.68, 'first_hop_selection': 5.357, 'candidate_construction': 17.168, 'boost_update': 1.402}, 'total_ms': 288.13, 'gate_share': 0.25, 'ranking_mismatches_vs_search': 0}
+500002 titlelink {'components_ms': {'encode': 67.186, 'dense_scoring': 8.154, 'normalisation': 0.234, 'entity_lookup': 0.121, 'first_hop_selection': 6.612, 'candidate_construction': 20.473, 'boost_update': 0.711, 'final_ranking': 8.371}, 'total_ms': 111.86, 'gate_share': 0.0, 'ranking_mismatches_vs_search': 0}
+500002 titlelink_gate {'components_ms': {'encode': 66.296, 'dense_scoring': 8.353, 'normalisation': 0.243, 'entity_lookup': 0.13, 'gate_check': 7.082, 'final_ranking': 8.531, 'first_hop_selection': 5.313, 'candidate_construction': 16.471, 'boost_update': 0.589}, 'total_ms': 113.01, 'gate_share': 0.25, 'ranking_mismatches_vs_search': 0}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17515.51it/s]
+66635 two_hop {'components_ms': {'encode': 277.008, 'dense_scoring': 7.054, 'normalisation': 0.18, 'entity_lookup': 0.106, 'first_hop_selection': 0.828, 'candidate_construction': 2.624, 'boost_update': 0.281, 'final_ranking': 1.044}, 'total_ms': 289.12, 'gate_share': 0.0, 'ranking_mismatches_vs_search': 0}
+66635 two_hop_gate {'components_ms': {'encode': 224.5, 'dense_scoring': 4.213, 'normalisation': 0.139, 'entity_lookup': 0.084, 'gate_check': 0.701, 'final_ranking': 0.845, 'first_hop_selection': 0.497, 'candidate_construction': 1.759, 'boost_update': 0.187}, 'total_ms': 232.93, 'gate_share': 0.26, 'ranking_mismatches_vs_search': 0}
+66635 titlelink {'components_ms': {'encode': 67.055, 'dense_scoring': 1.749, 'normalisation': 0.039, 'entity_lookup': 0.085, 'first_hop_selection': 0.703, 'candidate_construction': 2.037, 'boost_update': 0.095, 'final_ranking': 0.876}, 'total_ms': 72.64, 'gate_share': 0.0, 'ranking_mismatches_vs_search': 0}
+66635 titlelink_gate {'components_ms': {'encode': 67.643, 'dense_scoring': 1.447, 'normalisation': 0.043, 'entity_lookup': 0.079, 'gate_check': 0.741, 'final_ranking': 0.89, 'first_hop_selection': 0.53, 'candidate_construction': 1.689, 'boost_update': 0.078}, 'total_ms': 73.14, 'gate_share': 0.26, 'ranking_mismatches_vs_search': 0}
+BREAKDOWN_DONE

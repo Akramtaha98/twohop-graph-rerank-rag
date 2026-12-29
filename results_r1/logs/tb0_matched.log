@@ -1,0 +1,20 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hotpot: 1000 questions, 9797 pooled passages
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6517.52it/s]
+dense {'recall': 0.845, 'all_support': 0.708, 'gated': 0.0, 'seconds': 88.2}
+two_hop_tb0 {'recall': 0.866, 'all_support': 0.757, 'gated': 0.0, 'seconds': 339.5}
+two_hop_tb0_gate {'recall': 0.872, 'all_support': 0.768, 'gated': 0.233, 'seconds': 279.9}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2wiki: 1000 questions, 6223 pooled passages
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20713.38it/s]
+dense {'recall': 0.695, 'all_support': 0.382, 'gated': 0.0, 'seconds': 88.0}
+two_hop_tb0 {'recall': 0.726, 'all_support': 0.445, 'gated': 0.0, 'seconds': 340.9}
+two_hop_tb0_gate {'recall': 0.728, 'all_support': 0.451, 'gated': 0.354, 'seconds': 253.4}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+musique: 1000 questions, 11525 pooled passages
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28019.29it/s]
+dense {'recall': 0.498, 'all_support': 0.153, 'gated': 0.0, 'seconds': 85.0}
+two_hop_tb0 {'recall': 0.503, 'all_support': 0.195, 'gated': 0.0, 'seconds': 344.1}
+two_hop_tb0_gate {'recall': 0.506, 'all_support': 0.195, 'gated': 0.116, 'seconds': 310.1}
+TB0M_DONE

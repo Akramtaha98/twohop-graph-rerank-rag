@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21892.32it/s]
+BEST sprig {'alpha': 0.5, 'seeds_k': 3, 'rrf': 10, 'w': 0.5, 'all_support': 0.84, 'recall': 0.908}
+BEST linear {'alpha': 0.3, 'hops': 1, 'bridge_k': 5, 'beta': 0.7, 'all_support': 0.816, 'recall': 0.902}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24185.52it/s]
+hotpotA dense {'all_support': 70.2, 'recall': 84.3}
+hotpotA sprig_default {'all_support': 70.3, 'recall': 84.35}
+hotpotA sprig_tuned {'all_support': 82.9, 'recall': 90.8}
+hotpotA linear_default {'all_support': 62.0, 'recall': 79.7}
+hotpotA linear_tuned {'all_support': 74.9, 'recall': 86.9}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15649.51it/s]
+hotpotB dense {'all_support': 69.8, 'recall': 84.1}
+hotpotB sprig_default {'all_support': 69.9, 'recall': 84.15}
+hotpotB sprig_tuned {'all_support': 80.1, 'recall': 88.85}
+hotpotB linear_default {'all_support': 62.0, 'recall': 79.25}
+hotpotB linear_tuned {'all_support': 75.0, 'recall': 87.1}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16471.30it/s]
+hotpotC dense {'all_support': 70.8, 'recall': 84.45}
+hotpotC sprig_default {'all_support': 70.9, 'recall': 84.5}
+hotpotC sprig_tuned {'all_support': 80.5, 'recall': 89.05}
+hotpotC linear_default {'all_support': 62.2, 'recall': 79.45}
+hotpotC linear_tuned {'all_support': 76.6, 'recall': 87.8}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21715.18it/s]
+2wiki dense {'all_support': 38.2, 'recall': 69.47}
+2wiki sprig_default {'all_support': 38.3, 'recall': 69.53}
+2wiki sprig_tuned {'all_support': 54.3, 'recall': 79.35}
+2wiki linear_default {'all_support': 44.0, 'recall': 72.62}
+2wiki linear_tuned {'all_support': 45.5, 'recall': 73.88}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14338.39it/s]
+musique dense {'all_support': 15.3, 'recall': 49.79}
+musique sprig_default {'all_support': 15.3, 'recall': 49.79}
+musique sprig_tuned {'all_support': 22.1, 'recall': 53.05}
+musique linear_default {'all_support': 13.0, 'recall': 45.56}
+musique linear_tuned {'all_support': 19.0, 'recall': 54.07}

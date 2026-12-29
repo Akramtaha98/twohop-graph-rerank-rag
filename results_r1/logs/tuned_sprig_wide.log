@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29701.32it/s]
+BEST {'alpha': 0.3, 'seeds_k': 3, 'rrf': 10, 'w': 0.3, 'all_support': 0.852, 'recall': 0.915}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17533.17it/s]
+hotpotA sprig_tuned {'all_support': 82.1, 'recall': 90.1}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20125.54it/s]
+hotpotB sprig_tuned {'all_support': 80.1, 'recall': 88.6}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14686.04it/s]
+hotpotC sprig_tuned {'all_support': 79.8, 'recall': 88.6}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16746.25it/s]
+2wiki sprig_tuned {'all_support': 62.4, 'recall': 84.28}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13849.02it/s]
+musique sprig_tuned {'all_support': 23.3, 'recall': 52.63}
+SPRIGWIDE_DONE

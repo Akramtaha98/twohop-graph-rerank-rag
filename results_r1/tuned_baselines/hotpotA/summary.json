@@ -1,0 +1,37 @@
+{
+ "n_passages": 9760,
+ "chosen": {
+  "sprig": {
+   "alpha": 0.5,
+   "seeds_k": 3,
+   "rrf": 10,
+   "w": 0.5
+  },
+  "linear": {
+   "alpha": 0.3,
+   "hops": 1,
+   "bridge_k": 5,
+   "beta": 0.7
+  }
+ },
+ "dense": {
+  "all_support": 70.2,
+  "recall": 84.3
+ },
+ "sprig_default": {
+  "all_support": 70.3,
+  "recall": 84.35
+ },
+ "sprig_tuned": {
+  "all_support": 82.9,
+  "recall": 90.8
+ },
+ "linear_default": {
+  "all_support": 62.0,
+  "recall": 79.7
+ },
+ "linear_tuned": {
+  "all_support": 74.9,
+  "recall": 86.9
+ }
+}

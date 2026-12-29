@@ -1,0 +1,70 @@
+{
+ "n_passages": 66635,
+ "n_timed_questions": 100,
+ "repeats": 3,
+ "batch_size": 1,
+ "note": "encoder on GPU (synchronised after each encode); scoring and graph steps in NumPy on CPU",
+ "OMP_NUM_THREADS": "4",
+ "two_hop": {
+  "components_ms": {
+   "encode": 277.008,
+   "dense_scoring": 7.054,
+   "normalisation": 0.18,
+   "entity_lookup": 0.106,
+   "first_hop_selection": 0.828,
+   "candidate_construction": 2.624,
+   "boost_update": 0.281,
+   "final_ranking": 1.044
+  },
+  "total_ms": 289.12,
+  "gate_share": 0.0,
+  "ranking_mismatches_vs_search": 0
+ },
+ "two_hop_gate": {
+  "components_ms": {
+   "encode": 224.5,
+   "dense_scoring": 4.213,
+   "normalisation": 0.139,
+   "entity_lookup": 0.084,
+   "gate_check": 0.701,
+   "final_ranking": 0.845,
+   "first_hop_selection": 0.497,
+   "candidate_construction": 1.759,
+   "boost_update": 0.187
+  },
+  "total_ms": 232.93,
+  "gate_share": 0.26,
+  "ranking_mismatches_vs_search": 0
+ },
+ "titlelink": {
+  "components_ms": {
+   "encode": 67.055,
+   "dense_scoring": 1.749,
+   "normalisation": 0.039,
+   "entity_lookup": 0.085,
+   "first_hop_selection": 0.703,
+   "candidate_construction": 2.037,
+   "boost_update": 0.095,
+   "final_ranking": 0.876
+  },
+  "total_ms": 72.64,
+  "gate_share": 0.0,
+  "ranking_mismatches_vs_search": 0
+ },
+ "titlelink_gate": {
+  "components_ms": {
+   "encode": 67.643,
+   "dense_scoring": 1.447,
+   "normalisation": 0.043,
+   "entity_lookup": 0.079,
+   "gate_check": 0.741,
+   "final_ranking": 0.89,
+   "first_hop_selection": 0.53,
+   "candidate_construction": 1.689,
+   "boost_update": 0.078
+  },
+  "total_ms": 73.14,
+  "gate_share": 0.26,
+  "ranking_mismatches_vs_search": 0
+ }
+}
