@@ -55,16 +55,19 @@ def blind(a):
         ref = Hybrid2(dense["real"], m=3, gamma=0.3, tb=0.5, ner=NER, gate="titles").fit(real)
         gate = [ref._skip(e["question"], dense["real"].scores(e["question"]), K, e.get("qtype"),
                           set(ref.g.query_entities(e["question"]))) for e in exs]
+        # the graph depends only on the passages given to it, so build the two graphs once and reuse them
+        graphs = {"linkson": ref, "linksoff": Hybrid2(dense["real"], ner=NER).fit(nolink)}
         out, summary = Path(a.out) / name, {"n_passages": len(real), "gate_share": float(np.mean(gate))}
         for enc in ("real", "blind"):
             base = [top(dense[enc].scores(e["question"])) for e in exs]
             save(out, f"{enc}_dense", [record(e, p) for e, p in zip(exs, base)], summary)
-            for links, graph in (("linkson", real), ("linksoff", nolink)):
+            for links, built in graphs.items():
                 systems = {"twohop": dict(gamma=0.3, mode="two_hop")}
                 if links == "linkson":
                     systems["titlelink"] = dict(gamma=1.0, mode="title_only")
                 for sname, kw in systems.items():
-                    h = Hybrid2(dense[enc], m=3, tb=0.5, ner=NER, gate="none", **kw).fit(graph)
+                    h = Hybrid2(dense[enc], m=3, tb=0.5, ner=NER, gate="none", **kw)
+                    h.g, h.title_col = built.g, built.title_col
                     h.passages = texts[enc]  # the expanded query must use the same text as the dense input
                     ranked = [[int(x) for x in h.search(e["question"], K)[0]] for e in exs]
                     save(out, f"{enc}_{links}_{sname}", [record(e, p) for e, p in zip(exs, ranked)], summary)
