@@ -81,6 +81,8 @@ def main():
     res["two_hop"] = bench(lambda q: h.search(q, 5), qs, a.warmup, a.repeats)
     res["two_hop_gate"] = bench(lambda q: hg.search(q, 5), qs, a.warmup, a.repeats)
     res["title_only"] = bench(lambda q: ht.search(q, 5), qs, a.warmup, a.repeats)
+    ht.gate = "titles"
+    res["title_only_gate"] = bench(lambda q: ht.search(q, 5), qs, a.warmup, a.repeats)
     if a.ce:
         ce = CrossRerank(dense, top=20).fit(passages)
         res["ce_dense_top20"] = bench(lambda q: ce.search(q, 5), qs, a.warmup, max(2, a.repeats // 2))

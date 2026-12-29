@@ -137,6 +137,8 @@ def run_one(name, exs, passages, args, out_root):
     lat["two_hop_gate"] = bench(lambda q: h.search(q, 5), qs, args.lat_warmup, args.lat_repeats)
     h.gate, h.mode, h.gamma = "none", "title_only", 1.0
     lat["titlelink"] = bench(lambda q: h.search(q, 5), qs, args.lat_warmup, args.lat_repeats)
+    h.gate = "titles"
+    lat["titlelink_gate"] = bench(lambda q: h.search(q, 5), qs, args.lat_warmup, args.lat_repeats)
     meta = {"name": name, "n_passages": len(passages), "n_questions": len(exs), "seconds_dense_index": round(t_dense, 1), "seconds_graph_build": round(t_graph, 1),
             "seconds_eval": round(t_eval, 1), "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 0), "embedding_mb": round(dense.E.nbytes / 1e6, 1),
             "graph_nnz": int(h.g.A.nnz), "graph_entities": int(h.g.m), "latency_questions": len(qs) - args.lat_warmup, "latency_repeats": args.lat_repeats}

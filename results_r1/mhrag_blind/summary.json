@@ -1,0 +1,117 @@
+{
+  "config": {
+    "dataset": "multihoprag",
+    "path": null,
+    "n": 100000,
+    "seed": 0,
+    "k": 5,
+    "dense": "bge",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "ner": "both",
+    "generator": "none",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter": null,
+    "load_4bit": false,
+    "systems": [
+      "bm25",
+      "dense",
+      "two_hop:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5",
+      "two_hop_gate:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5,gate=titles",
+      "titlelink:hybrid2:ner=both,m=3,gamma=1.0,tb=0.5,mode=title_only",
+      "ce_dense:ce:top=20",
+      "ce_gate:ce_h2:ner=both,m=3,gamma=0.3,tb=0.5,gate=titles,top=20",
+      "sprig:spriglike",
+      "linear:linearlike",
+      "qtitle:qtitle:tb=0.5,ner=both",
+      "oracle"
+    ],
+    "gen_systems": null,
+    "append": false,
+    "tuned": null,
+    "tuned2": null,
+    "out": "/home/akram/twohop-r1/results_r1/mhrag_blind"
+  },
+  "systems_run": [
+    "bm25",
+    "dense",
+    "two_hop:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5",
+    "two_hop_gate:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5,gate=titles",
+    "titlelink:hybrid2:ner=both,m=3,gamma=1.0,tb=0.5,mode=title_only",
+    "ce_dense:ce:top=20",
+    "ce_gate:ce_h2:ner=both,m=3,gamma=0.3,tb=0.5,gate=titles,top=20",
+    "sprig:spriglike",
+    "linear:linearlike",
+    "qtitle:qtitle:tb=0.5,ner=both",
+    "oracle"
+  ],
+  "n_questions": 2255,
+  "n_passages": 5533,
+  "systems": {
+    "bm25": {
+      "recall": 0.4318625277161862,
+      "all_support": 0.1614190687361419,
+      "gated": 0.0,
+      "seconds": 3.9
+    },
+    "dense": {
+      "recall": 0.2951071692535107,
+      "all_support": 0.06917960088691796,
+      "gated": 0.0,
+      "seconds": 15.8
+    },
+    "two_hop": {
+      "recall": 0.28164818920916485,
+      "all_support": 0.042572062084257206,
+      "gated": 0.0,
+      "seconds": 82.4
+    },
+    "two_hop_gate": {
+      "recall": 0.28164818920916485,
+      "all_support": 0.042572062084257206,
+      "gated": 0.0,
+      "seconds": 49.3
+    },
+    "titlelink": {
+      "recall": 0.2951071692535107,
+      "all_support": 0.06917960088691796,
+      "gated": 0.0,
+      "seconds": 11.8
+    },
+    "ce_dense": {
+      "recall": 0.4010273466371027,
+      "all_support": 0.15121951219512195,
+      "gated": 0.0,
+      "seconds": 243.8
+    },
+    "ce_gate": {
+      "recall": 0.37828529194382854,
+      "all_support": 0.11662971175166297,
+      "gated": 0.0,
+      "seconds": 305.1
+    },
+    "sprig": {
+      "recall": 0.2951071692535107,
+      "all_support": 0.06917960088691796,
+      "gated": 0.0,
+      "seconds": 32.3
+    },
+    "linear": {
+      "recall": 0.28874353288987437,
+      "all_support": 0.07538802660753881,
+      "gated": 0.0,
+      "seconds": 74.7
+    },
+    "qtitle": {
+      "recall": 0.2951071692535107,
+      "all_support": 0.06917960088691796,
+      "gated": 0.0,
+      "seconds": 10.0
+    },
+    "oracle": {
+      "recall": 1.0,
+      "all_support": 1.0,
+      "gated": 0.0,
+      "seconds": 0.0
+    }
+  }
+}

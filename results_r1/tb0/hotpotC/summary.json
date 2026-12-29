@@ -1,0 +1,69 @@
+{
+  "config": {
+    "dataset": "hotpot",
+    "path": null,
+    "n": 1000,
+    "seed": 2,
+    "k": 5,
+    "dense": "bge",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "ner": "both",
+    "generator": "none",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter": null,
+    "load_4bit": false,
+    "systems": [
+      "dense",
+      "two_hop_tb0:hybrid2:ner=both,m=3,gamma=0.3,tb=0.0",
+      "two_hop_tb0_gate:hybrid2:ner=both,m=3,gamma=0.3,tb=0.0,gate=titles",
+      "two_hop:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5",
+      "titlelink:hybrid2:ner=both,m=3,gamma=1.0,tb=0.5,mode=title_only"
+    ],
+    "gen_systems": null,
+    "append": false,
+    "tuned": null,
+    "tuned2": null,
+    "out": "/home/akram/twohop-r1/results_r1/tb0/hotpotC"
+  },
+  "systems_run": [
+    "dense",
+    "two_hop_tb0:hybrid2:ner=both,m=3,gamma=0.3,tb=0.0",
+    "two_hop_tb0_gate:hybrid2:ner=both,m=3,gamma=0.3,tb=0.0,gate=titles",
+    "two_hop:hybrid2:ner=both,m=3,gamma=0.3,tb=0.5",
+    "titlelink:hybrid2:ner=both,m=3,gamma=1.0,tb=0.5,mode=title_only"
+  ],
+  "n_questions": 1000,
+  "n_passages": 9797,
+  "systems": {
+    "dense": {
+      "recall": 0.8445,
+      "all_support": 0.708,
+      "gated": 0.0,
+      "seconds": 8.3
+    },
+    "two_hop_tb0": {
+      "recall": 0.8525,
+      "all_support": 0.739,
+      "gated": 0.0,
+      "seconds": 20.7
+    },
+    "two_hop_tb0_gate": {
+      "recall": 0.8665,
+      "all_support": 0.767,
+      "gated": 0.233,
+      "seconds": 28.2
+    },
+    "two_hop": {
+      "recall": 0.8805,
+      "all_support": 0.792,
+      "gated": 0.0,
+      "seconds": 41.8
+    },
+    "titlelink": {
+      "recall": 0.902,
+      "all_support": 0.824,
+      "gated": 0.0,
+      "seconds": 11.1
+    }
+  }
+}

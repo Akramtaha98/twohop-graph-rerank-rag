@@ -1,0 +1,76 @@
+{
+ "n_passages": 9760,
+ "n_timed_questions": 990,
+ "repeats": 5,
+ "warmup": 10,
+ "index_seconds_dense_or_cache_load": 5.2,
+ "index_seconds_graph": 97.3,
+ "embedding_mb": 15.0,
+ "graph_nnz": 184404,
+ "graph_entities": 94042,
+ "graph_matrix_mb": 4.8,
+ "peak_rss_mb": 1251.0,
+ "dense": {
+  "ms_per_question_mean": 4.25,
+  "ms_per_question_sd": 0.05,
+  "runs_ms": [
+   4.34,
+   4.22,
+   4.22,
+   4.23,
+   4.22
+  ]
+ },
+ "two_hop": {
+  "ms_per_question_mean": 18.82,
+  "ms_per_question_sd": 0.04,
+  "runs_ms": [
+   18.77,
+   18.86,
+   18.82,
+   18.79,
+   18.84
+  ]
+ },
+ "two_hop_gate": {
+  "ms_per_question_mean": 15.87,
+  "ms_per_question_sd": 0.55,
+  "runs_ms": [
+   15.65,
+   15.6,
+   15.61,
+   15.63,
+   16.85
+  ]
+ },
+ "title_only": {
+  "ms_per_question_mean": 5.63,
+  "ms_per_question_sd": 0.06,
+  "runs_ms": [
+   5.74,
+   5.6,
+   5.61,
+   5.61,
+   5.62
+  ]
+ },
+ "title_only_gate": {
+  "ms_per_question_mean": 5.43,
+  "ms_per_question_sd": 0.02,
+  "runs_ms": [
+   5.43,
+   5.43,
+   5.42,
+   5.42,
+   5.47
+  ]
+ },
+ "ce_dense_top20": {
+  "ms_per_question_mean": 47.31,
+  "ms_per_question_sd": 0.05,
+  "runs_ms": [
+   47.35,
+   47.27
+  ]
+ }
+}
