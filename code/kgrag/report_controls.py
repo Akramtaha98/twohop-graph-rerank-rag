@@ -1,6 +1,6 @@
 """Tables and macros for the controls, candidate-coverage, 2Wiki audit and corpus-scale experiments.
 
-    python -m kgrag.report_controls --dir ../ctl --out ../paper [--timing ../ctl/timing_cpu.json ...]
+    python -m kgrag.report_controls --dir ../ctl --out ../out [--timing ../ctl/timing_cpu.json ...]
 
 gamma of each variant is selected on the HotpotQA TRAIN sample only (`train/summary.json`); gamma = 0.3 is the frozen value of the proposed method.
 """
@@ -35,7 +35,7 @@ def fn(v, gate=False, g=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
-    ap.add_argument("--out", default="../paper")
+    ap.add_argument("--out", default="../out")
     ap.add_argument("--timing", nargs="*", default=[], help="label=path.json")
     a = ap.parse_args()
     root, out = Path(a.dir), Path(a.out)

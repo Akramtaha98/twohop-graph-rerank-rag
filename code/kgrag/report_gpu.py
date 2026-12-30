@@ -1,6 +1,6 @@
 """Tables and macros for the GPU run (TitleLink retrieval and answers, sample-B answers, common-pool cross-encoder comparison).
 
-    python -m kgrag.report_gpu --res ../mac/results --out ../paper
+    python -m kgrag.report_gpu --res ../mac/results --out ../out
 Writes tables/gpu_titlelink.tex, tables/gpu_answers.tex, tables/gpu_commonpool.tex and tables/numbers_gpu.tex. Numbers are recomputed from the
 per-question files; paired bootstrap with 10 000 resamples.
 """
@@ -35,7 +35,7 @@ def paired(a, b, key):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", required=True)
-    ap.add_argument("--out", default="../paper")
+    ap.add_argument("--out", default="../out")
     a = ap.parse_args()
     R, out = Path(a.res), Path(a.out)
     (out / "tables").mkdir(parents=True, exist_ok=True)

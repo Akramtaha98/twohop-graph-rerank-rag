@@ -12,11 +12,11 @@ cd "$(dirname "$0")"
 N=${N:-1000}; DENSE=${DENSE:-bge}; MODEL=${MODEL:-Qwen/Qwen2.5-1.5B-Instruct}
 R=../results
 
-echo "== 1/5 tune hyper-parameters on a training sample"
+echo "== 1/4 tune hyper-parameters on a training sample"
 python -m kgrag.tune --n 500 --dense "$DENSE" --out $R/tuned.json
 
 RUNS=()
-echo "== 2/5 HotpotQA"
+echo "== 2/4 HotpotQA"
 python -m kgrag.run --dataset hotpot --n "$N" --dense "$DENSE" --generator hf --model "$MODEL" --tuned $R/tuned.json --out $R/hotpot
 RUNS+=("HotpotQA=$R/hotpot")
 
@@ -32,16 +32,14 @@ if [[ -n "${WIKI:-}" ]]; then
 fi
 
 if [[ "${LORA:-0}" == "1" ]]; then
-  echo "== 3/5 LoRA fine-tuning and evaluation"
+  echo "== 3/4 LoRA fine-tuning and evaluation"
   python -m kgrag.train_lora --model "$MODEL" --n_train 2000 --dense "$DENSE" --out ../adapters/lora_hotpot
   python -m kgrag.run --dataset hotpot --n "$N" --dense "$DENSE" --generator hf --model "$MODEL" --adapter ../adapters/lora_hotpot \
     --tuned $R/tuned.json --systems hybrid_lora:hybrid:alpha=$(python -c "import json;print(json.load(open('$R/tuned.json'))['best']['alpha'])"),lam=$(python -c "import json;print(json.load(open('$R/tuned.json'))['best']['lam'])"),beta=$(python -c "import json;print(json.load(open('$R/tuned.json'))['best']['beta'])") \
     --out $R/hotpot_lora
 fi
 
-echo "== 4/5 tables and figure"
-python -m kgrag.make_tables --runs "${RUNS[@]}" --tuned $R/tuned.json --out ../paper
+echo "== 4/4 tables and figure"
+python -m kgrag.make_tables --runs "${RUNS[@]}" --tuned $R/tuned.json --out ../out
 
-echo "== 5/5 compile the paper"
-(cd ../paper && latexmk -pdf -interaction=nonstopmode main.tex)
-echo "DONE: paper/main.pdf"
+echo "DONE: out/"

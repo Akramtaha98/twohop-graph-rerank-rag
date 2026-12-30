@@ -1,7 +1,7 @@
 """Tables and macros for the extended evaluation (gate, cross-encoder, 2WikiMultiHopQA, MuSiQue, answers).
 
     python -m kgrag.extended --hotpot ../results/hotpot --a ../results/eval_v2_seed0 --b ../results/eval_v2_seed1 \
-        --wiki ../results/eval_2wiki --musique ../results/eval_musique --out ../paper
+        --wiki ../results/eval_2wiki --musique ../results/eval_musique --out ../out
 Every number in the extended-evaluation section is written by this script.
 """
 import argparse
@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--b", required=True)
     ap.add_argument("--wiki", required=True)
     ap.add_argument("--musique", required=True)
-    ap.add_argument("--out", default="../paper")
+    ap.add_argument("--out", default="../out")
     a = ap.parse_args()
     out = Path(a.out)
     dirs = {"HA": a.a, "HB": a.b, "TW": a.wiki, "MQ": a.musique}

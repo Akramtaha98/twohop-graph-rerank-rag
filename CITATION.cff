@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this code or these results, please cite the paper."
+message: "If you use this code or these results, please cite it as below."
 type: software
 title: "Two-Hop Graph Re-Ranking for Multi-Hop RAG: Code and Per-Question Results"
 authors:
   - family-names: Zeyad
     given-names: Akram Taha
     orcid: "https://orcid.org/0009-0002-4020-8060"
-doi: 10.5281/zenodo.25785850
+version: 1.5.0
 repository-code: "https://github.com/Akramtaha98/twohop-graph-rerank-rag"
 license: MIT
 preferred-citation:

@@ -1,7 +1,7 @@
 """Per-question-type and win/loss analysis of the two-hop re-ranker versus dense retrieval.
 
     python -m kgrag.analysis --a results/hotpot --b results/eval_v2_seed1 --out paper
-Writes paper/tables/errors.tex and paper/tables/numbers_analysis.tex. Needs the HotpotQA validation split (for question type).
+Writes tables/errors.tex and tables/numbers_analysis.tex under --out. Needs the HotpotQA validation split (for question type).
 """
 import argparse
 import collections

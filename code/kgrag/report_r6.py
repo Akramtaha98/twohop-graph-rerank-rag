@@ -1,5 +1,5 @@
 """Tables for the r6 revision run: extra baselines, other encoders, untouched sample C.
-Usage: python -m kgrag.report_r6 --res ../results --out ../paper"""
+Usage: python -m kgrag.report_r6 --res ../results --out ../out"""
 import argparse, json
 from pathlib import Path
 import numpy as np
@@ -26,7 +26,7 @@ def sg(x):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", required=True)
-    ap.add_argument("--out", default="../paper")
+    ap.add_argument("--out", default="../out")
     a = ap.parse_args()
     R, out = Path(a.res), Path(a.out) / "tables"
     out.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 """Publication figures from the stored per-question files (vector PDF + 300 dpi PNG).
-    python -m kgrag.make_figures --res ../h200_final/results --out ../paper/figs
+    python -m kgrag.make_figures --res ../h200_final/results --out ../out/figs
 """
 import argparse
 import json

@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$ROOT/build/smoke"
 cd "$ROOT/code"
 python -m kgrag.run --dataset toy --n 200 --generator extractive --out ../build/smoke/toy > ../build/smoke/toy.log 2>&1
-python -m kgrag.make_tables --runs "Toy=../build/smoke/toy" --out ../build/smoke/paper > ../build/smoke/tables.log 2>&1
+python -m kgrag.make_tables --runs "Toy=../build/smoke/toy" --out ../build/smoke/out > ../build/smoke/tables.log 2>&1
 python - <<'EOF'
 import json
 s = json.load(open("../build/smoke/toy/summary.json"))["systems"]
