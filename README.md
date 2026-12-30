@@ -204,16 +204,28 @@ paper/            LaTeX tables and figures; main.tex is an EARLIER DRAFT, not th
 
 ## Citation
 
-Please cite the archived software (versions are listed on the [Zenodo record](https://doi.org/10.5281/zenodo.23448996)) and the paper once published:
+**Paper** (manuscript under review; this entry will be updated on publication):
 
 ```bibtex
-@misc{zeyad2026twohop,
-  title        = {{LLM}-Free Entity-Graph Re-Ranking for Multi-Hop Retrieval:
-                  What Drives the Gain and Where It Fails},
-  author       = {Zeyad, Akram Taha},
-  year         = {2026},
-  howpublished = {\url{https://github.com/Akramtaha98/twohop-graph-rerank-rag}},
-  doi          = {10.5281/zenodo.23448996}
+@unpublished{zeyad2026twohop,
+  title  = {{LLM}-Free Entity-Graph Re-Ranking for Multi-Hop Retrieval:
+            What Drives the Gain and Where It Fails},
+  author = {Zeyad, Akram Taha and Sultan, Nagham A. and Soliman, Naglaa F. and
+            Algarni, Abeer D. and Ahmed, Amjed A.},
+  year   = {2026},
+  note   = {Manuscript under review}
+}
+```
+
+**Code and results** (archived on Zenodo; versions are listed on the [record](https://doi.org/10.5281/zenodo.23448996)):
+
+```bibtex
+@software{zeyad2026twohopcode,
+  title  = {Two-Hop Graph Re-Ranking for Multi-Hop {RAG}: Code and Per-Question Results},
+  author = {Zeyad, Akram Taha},
+  year   = {2026},
+  url    = {https://github.com/Akramtaha98/twohop-graph-rerank-rag},
+  doi    = {10.5281/zenodo.23448996}
 }
 ```
 

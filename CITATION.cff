@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+type: software
+title: "Two-Hop Graph Re-Ranking for Multi-Hop RAG: Code and Per-Question Results"
+authors:
+  - family-names: Zeyad
+    given-names: Akram Taha
+    orcid: "https://orcid.org/0009-0002-4020-8060"
+doi: 10.5281/zenodo.23448996
+repository-code: "https://github.com/Akramtaha98/twohop-graph-rerank-rag"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "LLM-Free Entity-Graph Re-Ranking for Multi-Hop Retrieval: What Drives the Gain and Where It Fails"
+  year: 2026
+  notes: "Manuscript under review"
+  authors:
+    - family-names: Zeyad
+      given-names: Akram Taha
+      orcid: "https://orcid.org/0009-0002-4020-8060"
+    - family-names: Sultan
+      given-names: Nagham A.
+    - family-names: Soliman
+      given-names: Naglaa F.
+    - family-names: Algarni
+      given-names: Abeer D.
+    - family-names: Ahmed
+      given-names: Amjed A.
