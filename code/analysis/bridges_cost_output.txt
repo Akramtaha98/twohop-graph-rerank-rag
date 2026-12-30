@@ -1,0 +1,2 @@
+489619 entities: 12 ms per query
+2440342 entities: 73 ms per query

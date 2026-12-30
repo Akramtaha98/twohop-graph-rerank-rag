@@ -1,0 +1,49 @@
+## 1. Sample C disjoint: n=751, evidence-sharing clusters=742, largest=2
+hybrid2_gate  vs dense         +10.0 question CI [+7.2,+12.8]  cluster CI [+7.2,+12.8]  McNemar p=3.2e-12 Holm p=1.9e-11
+titlelink     vs dense         +11.1 question CI [+8.7,+13.6]  cluster CI [+8.6,+13.5]  McNemar p=5.9e-19 Holm p=4.1e-18
+hybrid2       vs dense          +7.9 question CI [+4.8,+11.1]  cluster CI [+4.8,+11.1]  McNemar p=1.5e-06 Holm p=6e-06
+ce_dense      vs dense          +9.6 question CI [+6.9,+12.4]  cluster CI [+6.9,+12.3]  McNemar p=5.3e-12 Holm p=2.7e-11
+titlelink     vs hybrid2_gate   +1.1 question CI [-1.2,+3.3]  cluster CI [-1.2,+3.3]  McNemar p=0.43 Holm p=0.86
+hybrid2_gate  vs hybrid2        +2.1 question CI [+0.8,+3.6]  cluster CI [+0.8,+3.6]  McNemar p=0.0037 Holm p=0.011
+hybrid2_gate  vs ce_dense       +0.4 question CI [-2.5,+3.2]  cluster CI [-2.5,+3.3]  McNemar p=0.86 Holm p=0.86
+   All@5 dense: 70.3
+   All@5 titlelink: 81.4
+   All@5 hybrid2: 78.2
+   All@5 hybrid2_gate: 80.3
+   All@5 ce_dense: 79.9
+
+## 2. Supporting passages in top-5: dense -> method (counts of questions)
+66k_std titlelink: none 40->61, one 364->226, both 596->713 | gained>=1 passage 165, lost>=1 62, any->none 21, none->any 0, both->not both 48
+   matrix {'0->0': 40, '1->0': 14, '1->1': 185, '1->2': 165, '2->0': 7, '2->1': 41, '2->2': 548}
+66k_std two_hop: none 40->55, one 364->271, both 596->674 | gained>=1 passage 193, lost>=1 127, any->none 23, none->any 8, both->not both 107
+   matrix {'0->0': 32, '0->1': 8, '1->0': 20, '1->1': 159, '1->2': 185, '2->0': 3, '2->1': 104, '2->2': 489}
+66k_std two_hop_gate: none 40->52, one 364->231, both 596->717 | gained>=1 passage 183, lost>=1 73, any->none 20, none->any 8, both->not both 54
+   matrix {'0->0': 32, '0->1': 8, '1->0': 19, '1->1': 170, '1->2': 175, '2->0': 1, '2->1': 53, '2->2': 542}
+500k_std titlelink: none 64->175, one 462->360, both 474->465 | gained>=1 passage 158, lost>=1 229, any->none 113, none->any 2, both->not both 165
+   matrix {'0->0': 62, '0->1': 2, '1->0': 64, '1->1': 242, '1->2': 156, '2->0': 49, '2->1': 116, '2->2': 309}
+500k_std two_hop: none 64->122, one 462->375, both 474->503 | gained>=1 passage 183, lost>=1 199, any->none 66, none->any 8, both->not both 147
+   matrix {'0->0': 56, '0->1': 7, '0->2': 1, '1->0': 52, '1->1': 235, '1->2': 175, '2->0': 14, '2->1': 133, '2->2': 327}
+500k_std two_hop_gate: none 64->109, one 462->317, both 474->574 | gained>=1 passage 167, lost>=1 107, any->none 53, none->any 8, both->not both 60
+   matrix {'0->0': 56, '0->1': 7, '0->2': 1, '1->0': 47, '1->1': 256, '1->2': 159, '2->0': 6, '2->1': 54, '2->2': 414}
+
+## 3. Gate behaviour by question type (All@5)
+HotpotQA-A  bridge             n= 792 fired=  66 (  8.3%)  false bypass= 11  helpful bypass=  4
+HotpotQA-A  comparison         n= 208 fired= 163 ( 78.4%)  false bypass=  0  helpful bypass= 17
+HotpotQA-B  bridge             n= 784 fired=  64 (  8.2%)  false bypass=  6  helpful bypass=  3
+HotpotQA-B  comparison         n= 216 fired= 165 ( 76.4%)  false bypass=  0  helpful bypass= 16
+HotpotQA-C  bridge             n= 784 fired=  72 (  9.2%)  false bypass=  7  helpful bypass=  6
+HotpotQA-C  comparison         n= 216 fired= 161 ( 74.5%)  false bypass=  0  helpful bypass= 26
+2Wiki       bridge_comparison  n= 240 fired= 151 ( 62.9%)  false bypass=  5  helpful bypass=  0
+2Wiki       comparison         n= 232 fired= 187 ( 80.6%)  false bypass=  0  helpful bypass= 17
+2Wiki       compositional      n= 413 fired=  12 (  2.9%)  false bypass=  1  helpful bypass=  0
+2Wiki       inference          n= 115 fired=   4 (  3.5%)  false bypass=  0  helpful bypass=  0
+MuSiQue     2hop               n= 518 fired=  49 (  9.5%)  false bypass=  5  helpful bypass=  6
+MuSiQue     3hop               n= 304 fired=  37 ( 12.2%)  false bypass=  1  helpful bypass=  2
+MuSiQue     4hop               n= 178 fired=  30 ( 16.9%)  false bypass=  0  helpful bypass=  0
+
+## 4. Answers where BOTH gated two-hop and TitleLink retrieve all supporting passages
+A: per-question EM/F1 not saved for both systems
+B both complete            n= 777 | EM two-hop 50.7 TL 49.5 diff +1.2 [-0.5,+2.8] | F1 two-hop 64.4 TL 63.0 diff +1.4 [-0.2,+3.0]
+B only two-hop complete    n=  39 | EM two-hop 43.6 TL 10.3 diff +33.3 [+20.5,+48.7] | F1 two-hop 57.3 TL 19.6 diff +37.7 [+23.1,+52.6]
+B only TitleLink complete  n=  39 | EM two-hop 28.2 TL 43.6 diff -15.4 [-30.8,+0.0] | F1 two-hop 34.1 TL 56.1 diff -22.0 [-37.6,-6.3]
+B neither                  n= 145 | EM two-hop 13.8 TL 11.7 diff +2.1 [-2.1,+6.2] | F1 two-hop 23.1 TL 19.5 diff +3.6 [-0.5,+7.9]
