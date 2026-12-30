@@ -4,7 +4,7 @@
 
 **A passage–entity graph that helps a dense retriever find the second supporting passage. No LLM calls at indexing time; query latency is reported separately.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23448996.svg)](https://doi.org/10.5281/zenodo.23448996)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785850.svg)](https://doi.org/10.5281/zenodo.25785850)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![GPU](https://img.shields.io/badge/run%20on-NVIDIA%20H200-76b900)
@@ -218,8 +218,7 @@ paper/            LaTeX tables and figures; main.tex is an EARLIER DRAFT, not th
 }
 ```
 
-**Code and results** (archived on Zenodo; versions are listed on the [record](https://doi.org/10.5281/zenodo.23448996)):
-The DOI above (10.5281/zenodo.23448996) covers all versions and resolves to the newest one. The revised manuscript refers to version 1.4.1.
+**Code and results** (archived on Zenodo; versions are listed on the [record](https://doi.org/10.5281/zenodo.25785850)):
 
 ```bibtex
 @software{zeyad2026twohopcode,
@@ -227,7 +226,7 @@ The DOI above (10.5281/zenodo.23448996) covers all versions and resolves to the 
   author = {Zeyad, Akram Taha},
   year   = {2026},
   url    = {https://github.com/Akramtaha98/twohop-graph-rerank-rag},
-  doi    = {10.5281/zenodo.23448996}
+  doi    = {10.5281/zenodo.25785850}
 }
 ```
 
