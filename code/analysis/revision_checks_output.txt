@@ -1,0 +1,28 @@
+1. Titles removed from both inputs: two-hop minus dense (all@5, points)
+   hotpotA  twohop       n=1000  +2.5 [0.0, 5.0]
+   hotpotA  twohop_gate  n=1000  +3.6 [1.4, 5.9]
+   hotpotB  twohop       n=1000  +5.0 [2.5, 7.5]
+   hotpotB  twohop_gate  n=1000  +6.8 [4.5, 9.1]
+   hotpotC  twohop       n=1000  +2.0 [-0.6, 4.6]
+   hotpotC  twohop_gate  n=1000  +5.1 [2.8, 7.4]
+   751      twohop       n=751  +1.9 [-1.2, 4.9]
+   751      twohop_gate  n=751  +4.5 [1.7, 7.3]
+   2wiki    twohop       n=1000  +7.3 [5.1, 9.4]
+   2wiki    twohop_gate  n=1000  +9.1 [7.2, 11.0]
+   musique  twohop       n=1000  +6.9 [4.8, 9.0]
+   musique  twohop_gate  n=1000  +6.3 [4.3, 8.3]
+2. Title bonus zero with graph unchanged, minus titles removed from the graph (gated all@5, points)
+   751      n=751  +3.2 [2.0, 4.5]
+   2wiki    n=1000  +0.1 [0.0, 0.3]
+   musique  n=1000  +0.3 [-0.1, 0.8]
+3. Supporting passages in the top five, sample C
+   66k_std   dense           none=40 one=364 both=596 gain=0 loss=0
+   66k_std   titlelink       none=61 one=226 both=713 gain=165 loss=62
+   66k_std   titlelink+gate  none=57 one=223 both=720 gain=156 loss=46
+   66k_std   two-hop         none=55 one=271 both=674 gain=193 loss=127
+   66k_std   two-hop+gate    none=52 one=231 both=717 gain=183 loss=73
+   500k_std  dense           none=64 one=462 both=474 gain=0 loss=0
+   500k_std  titlelink       none=175 one=360 both=465 gain=158 loss=229
+   500k_std  titlelink+gate  none=140 one=334 both=526 gain=146 loss=149
+   500k_std  two-hop         none=122 one=375 both=503 gain=183 loss=199
+   500k_std  two-hop+gate    none=109 one=317 both=574 gain=167 loss=107

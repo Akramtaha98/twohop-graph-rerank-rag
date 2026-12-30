@@ -166,6 +166,7 @@ Every table and number in the paper is generated from the stored per-question fi
 | Latency breakdown | `code/run_r1_more_clean.sh` | `results_r1/latency_breakdown_clean/` |
 | News: harmed questions | `cd code && python r1_harmful.py` | writes `results_r1/mhrag/harmful_*.json` |
 | Confirmatory set, gate behaviour, evidence coverage | `python code/analysis/reanalysis.py . <hotpot_dev.parquet>` | `code/analysis/reanalysis_output.txt` |
+| Title-free gains, title-bonus vs graph titles, gated TitleLink evidence counts | `python code/analysis/revision_checks.py` | `code/analysis/revision_checks_output.txt` |
 
 The run scripts contain settings specific to the server used.
 
@@ -218,6 +219,7 @@ paper/            LaTeX tables and figures; main.tex is an EARLIER DRAFT, not th
 ```
 
 **Code and results** (archived on Zenodo; versions are listed on the [record](https://doi.org/10.5281/zenodo.23448996)):
+The DOI above (10.5281/zenodo.23448996) covers all versions and resolves to the newest one. The revised manuscript refers to version 1.4.1.
 
 ```bibtex
 @software{zeyad2026twohopcode,
